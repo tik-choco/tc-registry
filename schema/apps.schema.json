@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/tik-choco/tc-registry/main/schema/apps.schema.json",
+  "title": "TC Registry apps.json",
+  "description": "Public catalog of apps. It describes what an app can do. It never holds secrets, permissions or user data.",
+  "type": "array",
+  "items": { "$ref": "#/$defs/app" },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1 },
+    "textList": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/text" },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "app": {
+      "type": "object",
+      "required": ["id", "url", "title", "hostname", "addedAt"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "format": "uuid" },
+        "url": { "type": "string", "format": "uri" },
+        "title": { "$ref": "#/$defs/text" },
+        "hostname": { "$ref": "#/$defs/text" },
+        "addedAt": { "type": "integer", "minimum": 0 },
+        "description": { "$ref": "#/$defs/text" },
+        "categories": { "$ref": "#/$defs/textList" },
+        "exampleTasks": { "$ref": "#/$defs/textList" },
+        "inputFormats": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/format" },
+          "minItems": 1
+        },
+        "outputFormats": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/format" },
+          "minItems": 1
+        },
+        "integrations": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/integration" },
+          "minItems": 1
+        },
+        "mcp": { "$ref": "#/$defs/mcp" },
+        "requirements": { "$ref": "#/$defs/requirements" }
+      }
+    },
+    "format": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "mimeType": { "type": "string", "pattern": "^[a-z]+/([a-zA-Z0-9.+-]+|\\*)$" },
+        "extensions": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^\\.[A-Za-z0-9._-]+$" },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "description": { "$ref": "#/$defs/text" }
+      }
+    },
+    "integration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["app", "direction", "method"],
+      "properties": {
+        "app": { "$ref": "#/$defs/text" },
+        "direction": { "type": "string", "enum": ["send", "receive"] },
+        "method": {
+          "type": "string",
+          "enum": ["url", "web-share-target", "broadcast-channel", "shared-storage", "p2p", "mcp", "file", "other"]
+        },
+        "data": { "$ref": "#/$defs/text" },
+        "description": { "$ref": "#/$defs/text" }
+      }
+    },
+    "mcp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provides", "consumes"],
+      "properties": {
+        "provides": { "type": "boolean" },
+        "consumes": { "type": "boolean" },
+        "tools": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "description"],
+            "properties": {
+              "name": { "$ref": "#/$defs/text" },
+              "description": { "$ref": "#/$defs/text" }
+            }
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "browsers": { "$ref": "#/$defs/textList" },
+        "pwa": { "type": "boolean" },
+        "mistl": { "type": "string", "enum": ["required", "optional", "not-needed"] },
+        "offline": { "type": "string", "enum": ["full", "partial", "none"] },
+        "aiKey": { "type": "string", "enum": ["required", "optional", "not-needed"] },
+        "notes": { "$ref": "#/$defs/text" }
+      }
+    }
+  }
+}

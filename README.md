@@ -17,5 +17,19 @@ Simple JSON-based registry.
 - `hostname` (derived from the URL)
 - `addedAt` (Unix epoch milliseconds)
 
+Entries may also carry optional metadata describing what an app can do. The catalog never holds secrets or permissions.
+
+- [App metadata (English)](docs/metadata.en.md) / [アプリのメタデータ (日本語)](docs/metadata.ja.md)
+- [Schema](schema/apps.schema.json)
+- [App selection evaluation (Japanese)](docs/evaluation.md)
+
+## Checks
+Node.js only, no network:
+
+```sh
+node scripts/validate.js
+node --test
+```
+
 ## Raw data
 - `https://raw.githubusercontent.com/tik-choco/tc-registry/main/apps.json`

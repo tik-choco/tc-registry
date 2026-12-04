@@ -1,0 +1,62 @@
+[
+  {
+    "id": "T01",
+    "task": "会議を録音して、決定事項を仲間に共有する",
+    "needs": { "terms": [["録音", "record"], ["会議", "meeting"], ["共有", "share"]] },
+    "expected": { "apps": ["TC Meeting"], "link": null }
+  },
+  {
+    "id": "T02",
+    "task": "PDF を保存して、後で検索する",
+    "needs": { "terms": [["保存", "store", "storage"], ["検索", "search"]], "input": "application/pdf" },
+    "expected": { "apps": ["TC Storage"], "link": null }
+  },
+  {
+    "id": "T03",
+    "task": "会議の議事録をノートに送って整理する",
+    "needs": { "terms": [["議事録", "minutes", "meeting"]], "sendTo": "TC Note" },
+    "expected": { "apps": ["TC Meeting"], "link": { "to": "TC Note" } }
+  },
+  {
+    "id": "T04",
+    "task": "Markdown のメモを書く",
+    "needs": { "terms": [["メモ", "ノート", "note"]], "output": "text/markdown" },
+    "expected": { "apps": ["TC Note"], "link": null }
+  },
+  {
+    "id": "T05",
+    "task": "ノートの内容をもとにチャットの下書きを作る",
+    "needs": { "terms": [["ノート", "note"]], "sendTo": "TC Chat" },
+    "expected": { "apps": ["TC Note"], "link": { "to": "TC Chat" } }
+  },
+  {
+    "id": "T06",
+    "task": "手元のファイルを保管して、別の端末から取り出す",
+    "needs": { "terms": [["ファイル", "file"], ["保管", "保存", "storage"], ["端末", "device"]] },
+    "expected": { "apps": ["TC Storage"], "link": null }
+  },
+  {
+    "id": "T07",
+    "task": "オンライン会議で、発言を文字に起こす",
+    "needs": { "terms": [["会議", "meeting"], ["文字起こし", "transcri"]] },
+    "expected": { "apps": ["TC Meeting"], "link": null }
+  },
+  {
+    "id": "T08",
+    "task": "写真の色味を補正する",
+    "needs": { "terms": [["写真", "画像", "photo"], ["補正", "retouch", "color correction"]] },
+    "expected": { "apps": [], "link": null }
+  },
+  {
+    "id": "T09",
+    "task": "電車の指定席を予約する",
+    "needs": { "terms": [["電車", "train"], ["予約", "booking"]] },
+    "expected": { "apps": [], "link": null }
+  },
+  {
+    "id": "T10",
+    "task": "3D モデルを編集する",
+    "needs": { "terms": [["3D"], ["編集", "edit"]] },
+    "expected": { "apps": [], "link": null }
+  }
+]
