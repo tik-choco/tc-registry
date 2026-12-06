@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/tik-choco/tc-registry/main/schema/apps.schema.json",
+  "title": "TC Registry apps.json",
+  "description": "Public catalog of apps. It describes what an app can do. It never holds secrets, permissions or user data.",
+  "type": "array",
+  "items": { "$ref": "#/$defs/app" },
+  "$defs": {
+    "text": { "type": "string", "pattern": "\\S" },
+    "textList": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/text" },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "app": {
+      "type": "object",
+      "required": ["id", "url", "title", "hostname", "addedAt"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "format": "uuid" },
+        "url": { "type": "string", "format": "uri" },
+        "title": { "$ref": "#/$defs/text" },
+        "hostname": { "$ref": "#/$defs/text" },
+        "addedAt": { "type": "integer", "minimum": 0 },
+        "description": { "$ref": "#/$defs/description" },
+        "categories": { "$ref": "#/$defs/textList" },
+        "formats": { "$ref": "#/$defs/textList" },
+        "integrations": { "$ref": "#/$defs/textList" },
+        "mcp": { "type": "boolean" },
+        "requirements": { "$ref": "#/$defs/textList" }
+      }
+    },
+    "description": {
+      "type": ["string", "object"],
+      "pattern": "\\S",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "en": { "$ref": "#/$defs/text" },
+        "ja": { "$ref": "#/$defs/text" },
+        "zh": { "$ref": "#/$defs/text" }
+      }
+    }
+  }
+}
