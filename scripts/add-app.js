@@ -3,6 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const { validate } = require('./validate.js');
 
 const dbPath = path.join(__dirname, '..', 'apps.json');
 
@@ -64,6 +65,11 @@ const entry = {
 };
 
 data.push(entry);
+const errors = validate(data);
+if (errors.length) {
+  console.error(errors.join('\n'));
+  process.exit(1);
+}
 fs.writeFileSync(dbPath, JSON.stringify(data, null, 2) + '\n');
 
 console.log(`Added: ${entry.title} (${entry.url})`);
