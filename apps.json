@@ -124,5 +124,12 @@
     "title": "TC Meeting",
     "hostname": "tik-choco.github.io",
     "addedAt": 1795946933674
+  },
+  {
+    "id": "c3e7a9f2-5b1d-4e8a-9f63-2d7b0a4c81e5",
+    "url": "https://app.tik-choco.com/guild/",
+    "title": "TC Guild",
+    "hostname": "app.tik-choco.com",
+    "addedAt": 1796634721746
   }
 ]
