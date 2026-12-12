@@ -131,5 +131,12 @@
     "title": "TC Guild",
     "hostname": "app.tik-choco.com",
     "addedAt": 1796634721746
+  },
+  {
+    "id": "a770bc4a-02fa-49bd-9918-dd41e18514b9",
+    "url": "https://tik-choco.github.io/tc-music/",
+    "title": "TC Music",
+    "hostname": "tik-choco.github.io",
+    "addedAt": 1797069892074
   }
 ]
